@@ -8,7 +8,7 @@ This guide walks through deploying the **XYZ Events Management System** to Micro
 
 | Component | Azure Service | Pricing Tier | Notes |
 |:---|:---|:---|:---|
-| **Backend (.NET 8 API)** | Azure App Service (Linux, .NET 8) | **F1 (Free)** | 60 CPU mins/day, 1 GB RAM, 1 GB storage |
+| **Backend (.NET 10 API)** | Azure App Service (Linux, .NET 10) | **F1 (Free)** | 60 CPU mins/day, 1 GB RAM, 1 GB storage |
 | **Frontend (React + Vite)** | Azure Static Web Apps | **Free** | Global CDN, free SSL (`https://*.azurestaticapps.net`), 100 GB bandwidth/mo |
 | **Database** | Azure SQL Database | **Free Offer** | 100,000 vCore-seconds/mo, 32 GB storage (available on Azure for Students / Pay-As-You-Go) |
 
@@ -32,7 +32,7 @@ This guide walks through deploying the **XYZ Events Management System** to Micro
 1. Click **Create a resource** → **Web App**.
 2. Settings:
    - **Name**: e.g. `xyz-events-api-suyash` (must be globally unique)
-   - **Runtime stack**: `.NET 8 (LTS)`
+   - **Runtime stack**: `.NET 10 (LTS)`
    - **Operating System**: `Linux`
    - **Pricing Plan**: **Free F1**
 3. Once created, open **Settings → Environment variables**:

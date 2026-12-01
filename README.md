@@ -15,7 +15,7 @@ XYZ Events Pvt. Ltd. hosts technical conferences, internal training programs, wo
 5. **Slow Reporting**: Attendance and capacity metrics required days of manual collation.
 
 ### The Centralized Solution
-- **Backend**: ASP.NET Core 8 Web API utilizing **Clean Architecture**, EF Core 8, ASP.NET Core Identity, JWT authentication with role claims, and optimistic concurrency tokens (`RowVersion`).
+- **Backend**: ASP.NET Core 10 Web API utilizing **Clean Architecture**, EF Core 10, ASP.NET Core Identity, JWT authentication with role claims, and optimistic concurrency tokens (`RowVersion`).
 - **Frontend**: Single-Page Application (SPA) built with **React 18, TypeScript, Vite, and Tailwind CSS**, featuring role-based route guards and live dashboard widgets.
 - **Database**: Relational design on **Microsoft SQL Server** with code-first migrations and seed data.
 
@@ -32,10 +32,10 @@ XYZ Events Pvt. Ltd. hosts technical conferences, internal training programs, wo
 - **Icons**: Lucide React
 
 ### Backend
-- **Framework**: ASP.NET Core 8.0 Web API
-- **Language**: C# 12
+- **Framework**: ASP.NET Core 10.0 Web API
+- **Language**: C# 14
 - **Architecture**: Clean Architecture (Domain, Application, Infrastructure, API)
-- **Data Access**: Entity Framework Core 8.0 (Code-First)
+- **Data Access**: Entity Framework Core 10.0 (Code-First)
 - **Security & Identity**: ASP.NET Core Identity with PBKDF2 password hashing & HMAC-SHA256 JWT tokens
 - **Documentation**: Swagger / OpenAPI with JWT Bearer support
 - **Testing**: xUnit with Moq and EF Core InMemory
@@ -91,7 +91,7 @@ See complete architectural specifications in [docs/architecture.md](file:///User
 ## 5. How to Run the Project Locally
 
 ### 5.1 Prerequisites
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Node.js v18+](https://nodejs.org/) & npm
 - [Microsoft SQL Server](https://www.microsoft.com/sql-server) or Docker
 
