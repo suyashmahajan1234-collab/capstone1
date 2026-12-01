@@ -1,0 +1,61 @@
+name: CD - Deploy to Azure (Free Tier)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy-backend:
+    name: Deploy API to Azure App Service (F1)
+    runs-on: ubuntu-latest
+    # Runs automatically on push only when repository variable AZURE_DEPLOY_ENABLED is 'true',
+    # or anytime when triggered manually via GitHub Actions "Run workflow".
+    if: github.event_name == 'workflow_dispatch' || vars.AZURE_DEPLOY_ENABLED == 'true'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore & Test Backend
+        working-directory: backend
+        run: |
+          dotnet restore EventManagementSystem.sln
+          dotnet test EventManagement.Tests/EventManagement.Tests.csproj --configuration Release
+
+      - name: Publish EventManagement.API
+        working-directory: backend
+        run: dotnet publish EventManagement.API/EventManagement.API.csproj --configuration Release --output ./publish
+
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: backend/publish
+
+  deploy-frontend:
+    name: Deploy UI to Azure Static Web Apps (Free)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || vars.AZURE_DEPLOY_ENABLED == 'true'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and Deploy Static Web App
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: 'upload'
+          app_location: '/frontend/event-management-ui'
+          api_location: ''
+          output_location: 'dist'
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
