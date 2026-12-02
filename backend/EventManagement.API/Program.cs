@@ -64,7 +64,22 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.WithOrigins(allowedOrigins)
+        policy.SetIsOriginAllowed(origin =>
+              {
+                  if (allowedOrigins.Contains(origin, StringComparer.OrdinalIgnoreCase))
+                      return true;
+
+                  if (Uri.TryCreate(origin, UriKind.Absolute, out var uri))
+                  {
+                      // Allow Azure Static Web Apps domains and local dev ports
+                      if (uri.Scheme == Uri.UriSchemeHttps &&
+                          uri.Host.EndsWith(".azurestaticapps.net", StringComparison.OrdinalIgnoreCase))
+                      {
+                          return true;
+                      }
+                  }
+                  return false;
+              })
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();

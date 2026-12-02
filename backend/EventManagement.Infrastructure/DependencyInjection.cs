@@ -1,6 +1,7 @@
 using EventManagement.Domain.Entities;
 using EventManagement.Infrastructure.Data;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,10 +26,17 @@ public static class DependencyInjection
         }
         else
         {
+            var sqlBuilder = new SqlConnectionStringBuilder(connectionString);
+            if (sqlBuilder.ConnectTimeout < 60)
+            {
+                sqlBuilder.ConnectTimeout = 60;
+            }
+
             services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseSqlServer(connectionString, b =>
+                options.UseSqlServer(sqlBuilder.ConnectionString, b =>
                 {
                     b.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName);
+                    b.CommandTimeout(60);
                     b.EnableRetryOnFailure(
                         maxRetryCount: 5,
                         maxRetryDelay: TimeSpan.FromSeconds(10),
