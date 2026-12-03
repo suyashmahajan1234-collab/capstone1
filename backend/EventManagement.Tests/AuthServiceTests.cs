@@ -6,6 +6,7 @@ using EventManagement.Infrastructure.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using Moq;
 using Xunit;
 
@@ -190,5 +191,24 @@ public class AuthServiceTests
         Assert.Equal("EventOrganiser", result.Role);
         Assert.False(string.IsNullOrEmpty(result.Token));
         Assert.Equal("user-123", result.UserId);
+    }
+
+    [Fact]
+    public async Task SeedAsync_DoesNotCreateDemoUsers_SeedsOnlyRolesAndCategories()
+    {
+        // Arrange
+        _mockRoleManager.Setup(r => r.RoleExistsAsync(It.IsAny<string>())).ReturnsAsync(false);
+        _mockRoleManager.Setup(r => r.CreateAsync(It.IsAny<IdentityRole>())).ReturnsAsync(IdentityResult.Success);
+        var logger = new Mock<ILogger>();
+
+        // Act
+        await ApplicationDbContextSeed.SeedAsync(_dbContext, _mockUserManager.Object, _mockRoleManager.Object, logger.Object);
+
+        // Assert: No users or demo accounts are ever created during seeding
+        _mockUserManager.Verify(m => m.CreateAsync(It.IsAny<ApplicationUser>(), It.IsAny<string>()), Times.Never);
+        _mockRoleManager.Verify(r => r.CreateAsync(It.IsAny<IdentityRole>()), Times.Exactly(3));
+        Assert.Equal(6, await _dbContext.EventCategories.CountAsync());
+        Assert.Empty(_dbContext.Events);
+        Assert.Empty(_dbContext.Bookings);
     }
 }

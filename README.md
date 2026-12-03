@@ -46,17 +46,15 @@ VerveHub hosts technical conferences, internal training programs, workshops, web
 
 ---
 
-## 3. User Roles & Evaluation Demo Logins
+## 3. User Roles & Permissions
 
-The application comes pre-seeded with 3 roles and demo accounts:
+The application enforces role-based access control (RBAC) across three roles:
 
-| Role | Email | Password | Permissions |
-|:---|:---|:---|:---|
-| **Super Admin** | `admin@xyzevents.com` | `Admin@123` | System metrics, user role assignment, account activation, system-wide reports, event oversight |
-| **Event Organiser** | `organiser@xyzevents.com` | `Organiser@123` | Create, edit, publish, unpublish, and cancel events, track bookings, mark attendance, analytics |
-| **Participant** | `participant@xyzevents.com` | `Participant@123` | Browse catalog, register, join waitlists, cancel bookings, view in-app alerts, profile management |
-
-*(Note: On the login page, you can click any of the "Capstone Evaluator Demo Logins" buttons for instant credential auto-fill!)*
+| Role | Permissions |
+|:---|:---|
+| **Super Admin** | System metrics, user role assignment, account activation, system-wide reports, event oversight |
+| **Event Organiser** | Create, edit, publish, unpublish, and cancel events, track bookings, mark attendance, analytics |
+| **Participant** | Browse catalog, register, join waitlists, cancel bookings, view in-app alerts, profile management |
 
 ---
 

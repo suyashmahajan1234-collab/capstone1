@@ -45,8 +45,8 @@ All endpoints are prefixed with `/api`. Protected routes require the header:
 - **Request Body**:
 ```json
 {
-  "email": "admin@xyzevents.com",
-  "password": "Admin@123"
+  "email": "user@example.com",
+  "password": "YourSecurePassword123!"
 }
 ```
 - **Success Response (200 OK)**: Returns JWT bearer token, user ID, and role.
@@ -61,8 +61,8 @@ All endpoints are prefixed with `/api`. Protected routes require the header:
 ```json
 {
   "id": "guid-here",
-  "fullName": "Super Administrator",
-  "email": "admin@xyzevents.com",
+  "fullName": "Jane Doe",
+  "email": "user@example.com",
   "phoneNumber": null,
   "role": "SuperAdmin",
   "createdAt": "2026-11-30T17:47:00Z",
