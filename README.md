@@ -1,4 +1,4 @@
-# XYZ Events — Full-Stack Event Management System (.NET 8 & React)
+# VerveHub — Full-Stack Event Management System (.NET 8 & React)
 
 > **Wipro COE .NET Full Stack Capstone Project**  
 > An enterprise-grade, clean-architecture event registration and capacity management web application developed for **XYZ Events Pvt. Ltd.**
@@ -7,7 +7,7 @@
 
 ## 1. Project Overview & Business Problem
 
-XYZ Events Pvt. Ltd. hosts technical conferences, internal training programs, workshops, webinars, hackathons, and corporate cultural gatherings. Historically, event operations were handled via spreadsheets and emails, causing:
+VerveHub hosts technical conferences, internal training programs, workshops, webinars, hackathons, and corporate cultural gatherings. Historically, event operations were handled via spreadsheets and emails, causing:
 1. **Duplicate Registrations**: No centralized active booking check.
 2. **Overbooking / Race Conditions**: Concurrent users booking simultaneously exceeded venue seating limits.
 3. **No Automatic Waitlist**: When attendees cancelled, open seats were lost or manually reallocated.
