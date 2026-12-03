@@ -144,18 +144,7 @@ dotnet test EventManagement.Tests/EventManagement.Tests.csproj
 
 ---
 
-## 7. Key Viva & Technical Interview Questions
 
-### Q1: How does the system handle high-concurrency seat allocation without overbooking?
-> **Answer**: The `Event` entity contains a byte array `RowVersion` mapped with `.IsRowVersion()`. Under concurrent booking attempts, EF Core tracks this concurrency token. When multiple requests read 1 seat remaining, the first commit succeeds while the other encounters a `DbUpdateConcurrencyException`. Our retry loop catches this, reloads the fresh entity state, observes that the event is full, and automatically places the second participant on the `Waitlisted` queue at position #1 without exceeding `MaxCapacity`.
-
-### Q2: What happens when a confirmed participant cancels their booking?
-> **Answer**: In `BookingService.CancelBookingAsync`, if the booking was `Confirmed`, the service decrements `CurrentRegistrationCount` and immediately queries the waitlist for candidates with `WaitlistPosition = 1`. If found, that participant is automatically promoted to `Confirmed`, their waitlist position is cleared, and an in-app alert (`NotificationType.WaitlistPromoted`) is generated for them. Remaining waitlisted entries are then re-sequenced (1, 2, 3...).
-
-### Q3: Why is Clean Architecture chosen over a standard 3-tier architecture?
-> **Answer**: Clean Architecture enforces the **Dependency Inversion Principle**. Business rules and domain entities (`EventManagement.Domain` and `EventManagement.Application`) do not depend on external frameworks, databases, or UI. This makes business logic 100% unit-testable without spinning up real databases or web servers.
-
----
 
 ## 8. Author & Capstone Credits
 - **Project**: Wipro COE .NET Full Stack Capstone Evaluation
