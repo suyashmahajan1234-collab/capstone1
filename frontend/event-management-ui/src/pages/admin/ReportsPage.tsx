@@ -59,7 +59,7 @@ export const ReportsPage: React.FC = () => {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
-    link.setAttribute('download', `XYZ_Events_Report_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute('download', `VerveHub_Report_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -76,29 +76,29 @@ export const ReportsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900">Event Performance Analytics</h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1D1D1F]">Event Performance Analytics</h1>
+          <p className="text-sm text-[#6E6E73] mt-1">
             Capacity utilization, waitlist ratios, and attendance rates for post-event evaluations.
           </p>
         </div>
 
         <div className="flex items-center space-x-3">
           <div className="relative w-64">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#86868B] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search reports..."
-              className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-9 pr-4 py-2 rounded-full bg-white border border-black/[0.08] text-sm text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/25 focus:border-[#0071E3]"
             />
           </div>
 
           <button
             onClick={exportToCSV}
-            className="inline-flex items-center px-4 py-2 bg-white border border-slate-200 text-slate-700 font-bold text-sm rounded-xl hover:bg-slate-50 transition"
+            className="inline-flex items-center px-4 py-2 bg-white border border-black/[0.08] text-[#1D1D1F] font-semibold text-xs rounded-full hover:bg-[#F5F5F7] transition shadow-sm"
           >
-            <Download className="w-4 h-4 mr-2 text-slate-500" /> Export CSV
+            <Download className="w-4 h-4 mr-2 text-[#6E6E73]" /> Export CSV
           </button>
         </div>
       </div>

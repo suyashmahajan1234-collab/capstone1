@@ -39,8 +39,8 @@ export const ParticipantDashboard: React.FC = () => {
     <div className="space-y-8">
       {/* Title */}
       <div>
-        <h1 className="text-2xl font-black text-slate-900">Participant Dashboard</h1>
-        <p className="text-sm text-slate-500 mt-1">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1D1D1F]">Participant Dashboard</h1>
+        <p className="text-sm text-[#6E6E73] mt-1">
           Track your registered events, waitlist status, and recent activity notifications.
         </p>
       </div>

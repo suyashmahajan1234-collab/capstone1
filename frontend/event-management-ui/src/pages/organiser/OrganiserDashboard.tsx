@@ -40,14 +40,14 @@ export const OrganiserDashboard: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900">Event Organiser Dashboard</h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#1D1D1F]">Event Organiser Dashboard</h1>
+          <p className="text-sm text-[#6E6E73] mt-1">
             Real-time analytics across your conferences, workshops, and webinar registrations.
           </p>
         </div>
         <Link
           to="/events/create"
-          className="inline-flex items-center px-4 py-2.5 bg-indigo-600 text-white font-bold text-sm rounded-xl hover:bg-indigo-700 shadow-md shadow-indigo-100 transition"
+          className="inline-flex items-center px-5 py-2.5 bg-[#0071E3] text-white font-semibold text-xs rounded-full hover:bg-[#0077ED] shadow-sm transition"
         >
           <PlusCircle className="w-4 h-4 mr-2" /> Create New Event
         </Link>

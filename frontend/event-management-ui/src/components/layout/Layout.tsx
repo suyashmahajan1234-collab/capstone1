@@ -20,7 +20,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       location.pathname === '/events/create');
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#F5F5F7] flex flex-col font-sans text-[#1D1D1F]">
       <Navbar />
 
       <div className="flex-1 flex">
@@ -32,15 +32,15 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       </div>
 
       {!isDashboardView && (
-        <footer className="bg-white border-t border-slate-200 py-8 px-4 text-center text-sm text-slate-500">
+        <footer className="bg-white/80 backdrop-blur-md border-t border-black/5 py-8 px-4 text-center text-sm text-[#6E6E73]">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center space-x-2">
-              <span className="font-bold text-slate-900">XYZ Events Pvt. Ltd.</span>
-              <span className="text-slate-400">|</span>
+              <span className="font-semibold text-[#1D1D1F]">VerveHub</span>
+              <span className="text-[#86868B]">•</span>
               <span>Wipro COE .NET Capstone Project</span>
             </div>
-            <p className="text-xs text-slate-400">
-              Built with Clean Architecture (.NET 8 Web API, EF Core, SQL Server) &amp; React TypeScript
+            <p className="text-xs text-[#86868B]">
+              Built with Clean Architecture (.NET 10 Web API, EF Core, SQL Server) &amp; React TypeScript
             </p>
           </div>
         </footer>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { notificationApi } from '../../api/notificationApi';
 import { Calendar, Bell, User, LogOut, Menu, X, Shield, Award } from 'lucide-react';
@@ -16,7 +16,7 @@ export const Navbar: React.FC = () => {
       notificationApi.getUnreadCount()
         .then(count => setUnreadCount(count))
         .catch(() => {});
-      
+
       const interval = setInterval(() => {
         notificationApi.getUnreadCount()
           .then(count => setUnreadCount(count))
@@ -38,18 +38,18 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <nav className="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <nav className="sticky top-0 z-40 backdrop-blur-md bg-white/80 border-b border-black/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           {/* Left Brand */}
           <div className="flex items-center space-x-3">
-            <Link to="/" className="flex items-center space-x-2">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-800 flex items-center justify-center text-white shadow-md shadow-indigo-200">
-                <Calendar className="w-5 h-5" />
+            <Link to="/" className="flex items-center space-x-2.5 group">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#1D1D1F] to-[#3A3A3C] flex items-center justify-center text-white shadow-sm group-hover:from-[#0071E3] group-hover:to-[#0077ED] transition-all duration-200">
+                <Calendar className="w-4 h-4" />
               </div>
-              <div>
-                <span className="text-lg font-black tracking-tight text-slate-900">XYZ Events</span>
-                <span className="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] font-semibold bg-indigo-50 text-indigo-700 rounded-full border border-indigo-100">
+              <div className="flex items-center">
+                <span className="text-[17px] font-semibold tracking-tight text-[#1D1D1F]">VerveHub</span>
+                <span className="hidden sm:inline-block ml-2.5 px-2.5 py-0.5 text-[10px] font-semibold bg-[#F5F5F7] text-[#6E6E73] rounded-full border border-black/[0.06]">
                   Wipro Capstone
                 </span>
               </div>
@@ -57,36 +57,48 @@ export const Navbar: React.FC = () => {
 
             {/* Main Links */}
             <div className="hidden md:flex items-center space-x-1 pl-6">
-              <Link
+              <NavLink
                 to="/events"
-                className="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition"
+                className={({ isActive }) =>
+                  `px-3.5 py-1.5 rounded-full text-[13px] font-medium transition ${
+                    isActive
+                      ? 'bg-[#0071E3]/10 text-[#0071E3] font-semibold'
+                      : 'text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-black/[0.04]'
+                  }`
+                }
               >
                 Browse Events
-              </Link>
+              </NavLink>
               {isAuthenticated && (
-                <Link
+                <NavLink
                   to={getDashboardLink()}
-                  className="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition"
+                  className={({ isActive }) =>
+                    `px-3.5 py-1.5 rounded-full text-[13px] font-medium transition ${
+                      isActive
+                        ? 'bg-[#0071E3]/10 text-[#0071E3] font-semibold'
+                        : 'text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-black/[0.04]'
+                    }`
+                  }
                 >
                   Dashboard
-                </Link>
+                </NavLink>
               )}
             </div>
           </div>
 
           {/* Right Side Controls */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden md:flex items-center space-x-3">
             {isAuthenticated ? (
               <>
                 {/* Notifications Bell */}
                 <Link
                   to="/notifications"
-                  className="relative p-2 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 rounded-xl transition"
+                  className="relative p-2 text-[#6E6E73] hover:text-[#0071E3] hover:bg-black/[0.04] rounded-full transition"
                   title="Notifications"
                 >
-                  <Bell className="w-5 h-5" />
+                  <Bell className="w-[18px] h-[18px]" />
                   {unreadCount > 0 && (
-                    <span className="absolute top-1 right-1 flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-white bg-rose-500 rounded-full animate-pulse">
+                    <span className="absolute top-1 right-1 flex items-center justify-center min-w-[17px] h-[17px] px-1 text-[10px] font-bold text-white bg-rose-500 rounded-full">
                       {unreadCount > 99 ? '99+' : unreadCount}
                     </span>
                   )}
@@ -96,53 +108,53 @@ export const Navbar: React.FC = () => {
                 <div className="relative">
                   <button
                     onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
-                    className="flex items-center space-x-3 p-1.5 pl-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition"
+                    className="flex items-center space-x-2.5 p-1 pr-3 rounded-full bg-[#F5F5F7]/80 border border-black/[0.06] hover:bg-[#F5F5F7] transition"
                   >
-                    <div className="text-left">
-                      <p className="text-xs font-bold text-slate-800 leading-none">{user?.fullName}</p>
-                      <p className="text-[10px] font-medium text-indigo-600 mt-0.5">{user?.role}</p>
-                    </div>
-                    <div className="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs">
+                    <div className="w-7 h-7 rounded-full bg-[#0071E3] text-white flex items-center justify-center font-semibold text-xs">
                       {user?.fullName.charAt(0).toUpperCase()}
+                    </div>
+                    <div className="text-left">
+                      <p className="text-xs font-semibold text-[#1D1D1F] leading-none">{user?.fullName}</p>
+                      <p className="text-[10px] font-medium text-[#0071E3] mt-0.5">{user?.role}</p>
                     </div>
                   </button>
 
                   {/* Dropdown Menu */}
                   {isUserDropdownOpen && (
                     <div
-                      className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-slate-100 py-1.5 z-50 animate-in fade-in"
+                      className="absolute right-0 mt-2 w-56 bg-white/95 backdrop-blur-xl rounded-2xl shadow-xl border border-black/[0.08] py-1.5 z-50 animate-in fade-in"
                       onMouseLeave={() => setIsUserDropdownOpen(false)}
                     >
-                      <div className="px-4 py-2 border-b border-slate-100">
-                        <p className="text-xs text-slate-400">Signed in as</p>
-                        <p className="text-sm font-bold text-slate-800 truncate">{user?.email}</p>
+                      <div className="px-4 py-2.5 border-b border-black/[0.06]">
+                        <p className="text-[11px] text-[#86868B]">Signed in as</p>
+                        <p className="text-xs font-semibold text-[#1D1D1F] truncate mt-0.5">{user?.email}</p>
                       </div>
 
                       <Link
                         to="/profile"
                         onClick={() => setIsUserDropdownOpen(false)}
-                        className="flex items-center px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-indigo-600"
+                        className="flex items-center px-4 py-2 text-[13px] text-[#1D1D1F] hover:bg-[#F5F5F7] hover:text-[#0071E3] transition"
                       >
-                        <User className="w-4 h-4 mr-2.5 text-slate-400" />
+                        <User className="w-4 h-4 mr-2.5 text-[#6E6E73]" />
                         My Profile
                       </Link>
 
                       <Link
                         to={getDashboardLink()}
                         onClick={() => setIsUserDropdownOpen(false)}
-                        className="flex items-center px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-indigo-600"
+                        className="flex items-center px-4 py-2 text-[13px] text-[#1D1D1F] hover:bg-[#F5F5F7] hover:text-[#0071E3] transition"
                       >
                         {isSuperAdmin ? (
-                          <Shield className="w-4 h-4 mr-2.5 text-slate-400" />
+                          <Shield className="w-4 h-4 mr-2.5 text-[#6E6E73]" />
                         ) : (
-                          <Award className="w-4 h-4 mr-2.5 text-slate-400" />
+                          <Award className="w-4 h-4 mr-2.5 text-[#6E6E73]" />
                         )}
                         Role Dashboard
                       </Link>
 
                       <button
                         onClick={handleLogout}
-                        className="w-full flex items-center px-4 py-2 text-sm text-rose-600 hover:bg-rose-50 border-t border-slate-100 mt-1"
+                        className="w-full flex items-center px-4 py-2 text-[13px] text-rose-600 hover:bg-rose-50 border-t border-black/[0.06] mt-1 transition"
                       >
                         <LogOut className="w-4 h-4 mr-2.5" />
                         Sign Out
@@ -155,13 +167,13 @@ export const Navbar: React.FC = () => {
               <div className="flex items-center space-x-2">
                 <Link
                   to="/login"
-                  className="px-4 py-2 text-sm font-medium text-slate-700 hover:text-slate-900 rounded-lg hover:bg-slate-50 transition"
+                  className="px-4 py-1.5 text-[13px] font-medium text-[#1D1D1F] hover:text-[#0071E3] rounded-full hover:bg-black/[0.04] transition"
                 >
                   Log In
                 </Link>
                 <Link
                   to="/register"
-                  className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm shadow-indigo-200 transition"
+                  className="px-4 py-1.5 text-[13px] font-medium text-white bg-[#0071E3] hover:bg-[#0077ED] rounded-full shadow-sm transition"
                 >
                   Get Started
                 </Link>
@@ -173,9 +185,9 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center md:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 rounded-lg text-slate-500 hover:bg-slate-100"
+              className="p-2 rounded-full text-[#6E6E73] hover:bg-black/[0.04]"
             >
-              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -183,11 +195,11 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {isMenuOpen && (
-        <div className="md:hidden border-t border-slate-100 bg-white px-4 pt-2 pb-4 space-y-2">
+        <div className="md:hidden border-t border-black/5 bg-white/95 backdrop-blur-md px-4 pt-2 pb-4 space-y-1.5">
           <Link
             to="/events"
             onClick={() => setIsMenuOpen(false)}
-            className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50"
+            className="block px-3.5 py-2 rounded-xl text-sm font-medium text-[#1D1D1F] hover:bg-[#F5F5F7]"
           >
             Browse Events
           </Link>
@@ -196,21 +208,21 @@ export const Navbar: React.FC = () => {
               <Link
                 to={getDashboardLink()}
                 onClick={() => setIsMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50"
+                className="block px-3.5 py-2 rounded-xl text-sm font-medium text-[#1D1D1F] hover:bg-[#F5F5F7]"
               >
                 Dashboard
               </Link>
               <Link
                 to="/notifications"
                 onClick={() => setIsMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50"
+                className="block px-3.5 py-2 rounded-xl text-sm font-medium text-[#1D1D1F] hover:bg-[#F5F5F7]"
               >
                 Notifications {unreadCount > 0 && `(${unreadCount})`}
               </Link>
               <Link
                 to="/profile"
                 onClick={() => setIsMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50"
+                className="block px-3.5 py-2 rounded-xl text-sm font-medium text-[#1D1D1F] hover:bg-[#F5F5F7]"
               >
                 My Profile
               </Link>
@@ -219,7 +231,7 @@ export const Navbar: React.FC = () => {
                   handleLogout();
                   setIsMenuOpen(false);
                 }}
-                className="w-full text-left px-3 py-2 rounded-lg text-base font-medium text-rose-600 hover:bg-rose-50"
+                className="w-full text-left px-3.5 py-2 rounded-xl text-sm font-medium text-rose-600 hover:bg-rose-50"
               >
                 Sign Out
               </button>
@@ -229,14 +241,14 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/login"
                 onClick={() => setIsMenuOpen(false)}
-                className="text-center px-4 py-2 border border-slate-300 rounded-lg text-sm font-medium text-slate-700"
+                className="text-center px-4 py-2 border border-black/10 rounded-full text-sm font-medium text-[#1D1D1F]"
               >
                 Log In
               </Link>
               <Link
                 to="/register"
                 onClick={() => setIsMenuOpen(false)}
-                className="text-center px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium"
+                className="text-center px-4 py-2 bg-[#0071E3] text-white rounded-full text-sm font-medium"
               >
                 Sign Up
               </Link>

@@ -17,23 +17,23 @@ export const StatCard: React.FC<StatCardProps> = ({
   color = 'indigo',
 }) => {
   const colorMap = {
-    indigo: 'bg-indigo-50 text-indigo-600',
-    emerald: 'bg-emerald-50 text-emerald-600',
-    amber: 'bg-amber-50 text-amber-600',
-    blue: 'bg-blue-50 text-blue-600',
-    purple: 'bg-purple-50 text-purple-600',
-    rose: 'bg-rose-50 text-rose-600',
+    indigo: 'bg-[#0071E3]/10 text-[#0071E3]',
+    emerald: 'bg-emerald-500/10 text-emerald-600',
+    amber: 'bg-amber-500/10 text-amber-600',
+    blue: 'bg-sky-500/10 text-sky-600',
+    purple: 'bg-purple-500/10 text-purple-600',
+    rose: 'bg-rose-500/10 text-rose-600',
   };
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+    <div className="bg-white rounded-[22px] border border-black/[0.06] p-6 shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-shadow">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-slate-500">{title}</p>
-          <p className="text-2xl font-bold text-slate-900 mt-1">{value}</p>
-          {subtitle && <p className="text-xs text-slate-400 mt-1">{subtitle}</p>}
+          <p className="text-[13px] font-medium text-[#6E6E73]">{title}</p>
+          <p className="text-3xl font-semibold tracking-tight text-[#1D1D1F] mt-1">{value}</p>
+          {subtitle && <p className="text-xs text-[#86868B] mt-1.5">{subtitle}</p>}
         </div>
-        <div className={`p-3 rounded-xl ${colorMap[color]}`}>
+        <div className={`p-3 rounded-2xl ${colorMap[color]}`}>
           <Icon className="w-6 h-6" />
         </div>
       </div>

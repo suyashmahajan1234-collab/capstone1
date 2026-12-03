@@ -105,23 +105,23 @@ export const EventDetailsPage: React.FC = () => {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Back button */}
-      <Link to="/events" className="inline-flex items-center text-sm font-medium text-slate-500 hover:text-slate-800">
+      <Link to="/events" className="inline-flex items-center text-sm font-medium text-[#6E6E73] hover:text-[#1D1D1F] transition">
         <ArrowLeft className="w-4 h-4 mr-1.5" /> Back to Event Listing
       </Link>
 
       {error && (
-        <div className="p-4 bg-rose-50 border border-rose-200 rounded-xl text-sm text-rose-700 flex items-start space-x-2">
+        <div className="p-4 bg-rose-50 border border-rose-200 rounded-2xl text-sm text-rose-700 flex items-start space-x-2">
           <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Hero Banner */}
-      <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+      <div className="bg-white rounded-[24px] border border-black/[0.06] overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.04)]">
         {event.imageUrl ? (
           <img src={event.imageUrl} alt={event.title} className="w-full h-80 object-cover" />
         ) : (
-          <div className="w-full h-64 bg-gradient-to-tr from-indigo-700 to-indigo-900 flex items-center justify-center text-white/50">
+          <div className="w-full h-64 bg-gradient-to-br from-[#1D1D1F] to-[#3A3A3C] flex items-center justify-center text-white/40">
             <Calendar className="w-20 h-20" />
           </div>
         )}
@@ -129,7 +129,7 @@ export const EventDetailsPage: React.FC = () => {
         <div className="p-8 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center space-x-3">
-              <span className="text-sm font-bold text-indigo-600 bg-indigo-50 px-3.5 py-1 rounded-full border border-indigo-100">
+              <span className="text-xs font-semibold text-[#0071E3] bg-[#0071E3]/10 px-3.5 py-1 rounded-full">
                 {event.categoryName}
               </span>
               <StatusBadge status={event.status} />
@@ -137,10 +137,10 @@ export const EventDetailsPage: React.FC = () => {
 
             {/* Registration state badge */}
             {userBooking && (
-              <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold ${
+              <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold ${
                 userBooking.status === 'Confirmed'
-                  ? 'bg-emerald-100 text-emerald-800'
-                  : 'bg-blue-100 text-blue-800'
+                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
+                  : 'bg-[#0071E3]/10 text-[#0071E3] border border-[#0071E3]/20'
               }`}>
                 <CheckCircle2 className="w-4 h-4 mr-1" />
                 {userBooking.status === 'Confirmed' ? 'You are Registered' : `Waitlisted (Position #${userBooking.waitlistPosition})`}
@@ -148,17 +148,17 @@ export const EventDetailsPage: React.FC = () => {
             )}
           </div>
 
-          <h1 className="text-3xl font-black text-slate-900 leading-tight">{event.title}</h1>
+          <h1 className="text-3xl font-semibold tracking-tight text-[#1D1D1F] leading-tight">{event.title}</h1>
 
           {/* Quick Info Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-b border-slate-100 py-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-b border-black/[0.06] py-6">
             <div className="flex items-start space-x-3">
-              <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
+              <div className="p-2.5 bg-[#0071E3]/10 text-[#0071E3] rounded-xl">
                 <Calendar className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs text-slate-400 font-semibold uppercase">Date</p>
-                <p className="text-sm font-bold text-slate-800">
+                <p className="text-[11px] text-[#86868B] font-semibold uppercase tracking-wider">Date</p>
+                <p className="text-sm font-semibold text-[#1D1D1F]">
                   {new Date(event.eventDate).toLocaleDateString(undefined, {
                     weekday: 'long',
                     year: 'numeric',
@@ -170,47 +170,47 @@ export const EventDetailsPage: React.FC = () => {
             </div>
 
             <div className="flex items-start space-x-3">
-              <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
+              <div className="p-2.5 bg-[#0071E3]/10 text-[#0071E3] rounded-xl">
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs text-slate-400 font-semibold uppercase">Time</p>
-                <p className="text-sm font-bold text-slate-800">
+                <p className="text-[11px] text-[#86868B] font-semibold uppercase tracking-wider">Time</p>
+                <p className="text-sm font-semibold text-[#1D1D1F]">
                   {event.startTime.slice(0, 5)} – {event.endTime.slice(0, 5)}
                 </p>
               </div>
             </div>
 
             <div className="flex items-start space-x-3">
-              <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
+              <div className="p-2.5 bg-[#0071E3]/10 text-[#0071E3] rounded-xl">
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xs text-slate-400 font-semibold uppercase">Venue</p>
-                <p className="text-sm font-bold text-slate-800">{event.venue}</p>
+                <p className="text-[11px] text-[#86868B] font-semibold uppercase tracking-wider">Venue</p>
+                <p className="text-sm font-semibold text-[#1D1D1F]">{event.venue}</p>
               </div>
             </div>
           </div>
 
           {/* Description */}
           <div className="space-y-3">
-            <h3 className="text-lg font-bold text-slate-900">About This Event</h3>
-            <p className="text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+            <h3 className="text-lg font-semibold text-[#1D1D1F]">About This Event</h3>
+            <p className="text-sm text-[#6E6E73] leading-relaxed whitespace-pre-line">
               {event.description}
             </p>
           </div>
 
           {/* Capacity and Booking Box */}
-          <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-4">
+          <div className="p-6 bg-[#F5F5F7] rounded-[20px] border border-black/[0.05] space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-slate-500 font-semibold uppercase">Capacity &amp; Availability</p>
-                <p className="text-lg font-bold text-slate-900">
+                <p className="text-[11px] text-[#86868B] font-semibold uppercase tracking-wider">Capacity &amp; Availability</p>
+                <p className="text-lg font-semibold text-[#1D1D1F]">
                   {event.currentRegistrationCount} / {event.maxCapacity} seats filled
                 </p>
               </div>
               <div className="text-right">
-                <span className="text-xs font-semibold text-slate-500">
+                <span className="text-xs font-medium text-[#6E6E73]">
                   Deadline: {new Date(event.registrationDeadline).toLocaleDateString()}
                 </span>
                 {event.waitlistCount > 0 && (
@@ -222,10 +222,10 @@ export const EventDetailsPage: React.FC = () => {
             </div>
 
             {/* Progress Bar */}
-            <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+            <div className="w-full bg-black/[0.08] h-2 rounded-full overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all duration-500 ${
-                  capacityPercent >= 100 ? 'bg-amber-500' : 'bg-indigo-600'
+                  capacityPercent >= 100 ? 'bg-amber-500' : 'bg-[#0071E3]'
                 }`}
                 style={{ width: `${capacityPercent}%` }}
               ></div>
@@ -234,14 +234,14 @@ export const EventDetailsPage: React.FC = () => {
             {/* Action Button */}
             <div className="pt-2">
               {userBooking ? (
-                <div className="flex items-center justify-between bg-white p-4 rounded-xl border border-slate-200">
-                  <div className="flex items-center space-x-2 text-slate-700 text-sm font-medium">
+                <div className="flex items-center justify-between bg-white p-4 rounded-2xl border border-black/[0.06]">
+                  <div className="flex items-center space-x-2 text-[#1D1D1F] text-sm font-medium">
                     <UserCheck className="w-5 h-5 text-emerald-600" />
                     <span>You have an active registration for this event.</span>
                   </div>
                   <Link
                     to="/participant/bookings"
-                    className="px-4 py-2 bg-indigo-50 text-indigo-700 text-xs font-bold rounded-lg hover:bg-indigo-100 transition"
+                    className="px-4 py-2 bg-[#0071E3]/10 text-[#0071E3] text-xs font-semibold rounded-full hover:bg-[#0071E3]/15 transition"
                   >
                     View in My Bookings
                   </Link>
@@ -249,14 +249,14 @@ export const EventDetailsPage: React.FC = () => {
               ) : event.status !== 'Published' ? (
                 <button
                   disabled
-                  className="w-full py-3.5 bg-slate-200 text-slate-500 font-bold rounded-xl cursor-not-allowed text-sm"
+                  className="w-full py-3.5 bg-black/[0.08] text-[#86868B] font-semibold rounded-full cursor-not-allowed text-sm"
                 >
                   Event Registration Unavailable (Status: {event.status})
                 </button>
               ) : new Date(event.registrationDeadline) < new Date() ? (
                 <button
                   disabled
-                  className="w-full py-3.5 bg-slate-200 text-slate-500 font-bold rounded-xl cursor-not-allowed text-sm"
+                  className="w-full py-3.5 bg-black/[0.08] text-[#86868B] font-semibold rounded-full cursor-not-allowed text-sm"
                 >
                   Registration Deadline Passed
                 </button>
@@ -264,10 +264,10 @@ export const EventDetailsPage: React.FC = () => {
                 <button
                   onClick={handleRegister}
                   disabled={isSubmitting}
-                  className={`w-full py-3.5 text-white font-bold rounded-xl shadow-md transition text-sm flex items-center justify-center space-x-2 ${
+                  className={`w-full py-3.5 text-white font-semibold rounded-full shadow-sm transition text-sm flex items-center justify-center space-x-2 ${
                     isWaitlist
-                      ? 'bg-amber-600 hover:bg-amber-700 shadow-amber-200'
-                      : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-200'
+                      ? 'bg-amber-600 hover:bg-amber-700'
+                      : 'bg-[#0071E3] hover:bg-[#0077ED]'
                   }`}
                 >
                   {isSubmitting ? (
@@ -295,11 +295,11 @@ export const EventDetailsPage: React.FC = () => {
             <CheckCircle2 className="w-10 h-10" />
           </div>
 
-          <h4 className="text-xl font-bold text-slate-900">
+          <h4 className="text-xl font-semibold text-[#1D1D1F]">
             {bookingResult?.status === 'Confirmed' ? 'Seat Confirmed!' : 'Added to Waitlist!'}
           </h4>
 
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-[#6E6E73]">
             {bookingResult?.status === 'Confirmed'
               ? `You are confirmed for '${event.title}'. An in-app alert has been sent to your notifications.`
               : `The event reached capacity. You have been placed on the waitlist at position #${bookingResult?.waitlistPosition}. You will be automatically promoted if a seat opens up.`}
@@ -308,13 +308,13 @@ export const EventDetailsPage: React.FC = () => {
           <div className="pt-4 flex space-x-3">
             <button
               onClick={() => setIsSuccessModalOpen(false)}
-              className="flex-1 py-2.5 border border-slate-200 text-slate-700 font-bold text-sm rounded-xl hover:bg-slate-50"
+              className="flex-1 py-2.5 border border-black/10 text-[#1D1D1F] font-semibold text-sm rounded-full hover:bg-[#F5F5F7]"
             >
               Close
             </button>
             <Link
               to="/participant/bookings"
-              className="flex-1 py-2.5 bg-indigo-600 text-white font-bold text-sm rounded-xl hover:bg-indigo-700 text-center"
+              className="flex-1 py-2.5 bg-[#0071E3] text-white font-semibold text-sm rounded-full hover:bg-[#0077ED] text-center"
             >
               View My Bookings
             </Link>
